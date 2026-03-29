@@ -722,6 +722,571 @@ img {
 }
 
 /* ===================================================================
+   Demo Flow — How It Works (Task 3)
+   =================================================================== */
+
+/* Section wrapper */
+.demo-flow {
+    padding: 100px 0;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background texture */
+.demo-flow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.demo-flow-header {
+    margin-bottom: 72px;
+}
+
+/* Steps column */
+.demo-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+}
+
+/* Individual step — 2 col grid */
+.demo-step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+/* Reverse column order for zigzag */
+.demo-step-reverse {
+    direction: rtl;
+}
+.demo-step-reverse > * {
+    direction: ltr;
+}
+
+/* Connector between steps */
+.demo-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+    margin: 16px 0;
+}
+
+.connector-line {
+    width: 2px;
+    height: 48px;
+    border-radius: 2px;
+}
+
+.demo-connector--blue-cyan .connector-line {
+    background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan));
+}
+
+.demo-connector--cyan-purple .connector-line {
+    background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple));
+}
+
+.connector-node {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.demo-connector--blue-cyan .connector-node {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(34,211,238,0.5);
+}
+
+.demo-connector--cyan-purple .connector-node {
+    background: var(--accent-purple);
+    box-shadow: 0 0 12px rgba(139,92,246,0.5);
+}
+
+/* Visual column (holds phone or voxel) */
+.demo-step-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+/* Copy column */
+.demo-step-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.demo-step-copy--right {
+    text-align: right;
+    align-items: flex-end;
+}
+
+/* Step badge */
+.step-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 14px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 100px;
+    line-height: 1.6;
+}
+
+.step-badge--blue {
+    color: var(--accent-blue);
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.25);
+}
+
+.step-badge--cyan {
+    color: var(--accent-cyan);
+    background: rgba(34,211,238,0.08);
+    border: 1px solid rgba(34,211,238,0.22);
+}
+
+.step-badge--purple {
+    color: var(--accent-purple);
+    background: rgba(139,92,246,0.1);
+    border: 1px solid rgba(139,92,246,0.25);
+}
+
+.demo-step-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--text-primary);
+}
+
+.demo-step-desc {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+.demo-step-copy--right .demo-step-desc {
+    margin-left: auto;
+}
+
+/* Feature chips */
+.step-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.step-feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.demo-step-copy--right .step-feature {
+    flex-direction: row-reverse;
+}
+
+.sf-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.step-feature--blue .sf-dot  { background: var(--accent-blue); box-shadow: 0 0 6px rgba(59,130,246,0.6); }
+.step-feature--cyan .sf-dot  { background: var(--accent-cyan); box-shadow: 0 0 6px rgba(34,211,238,0.6); }
+.step-feature--purple .sf-dot { background: var(--accent-purple); box-shadow: 0 0 6px rgba(139,92,246,0.6); }
+
+/* ===================================================================
+   Phone Frame — Small (200×400)
+   =================================================================== */
+.phone-frame-sm {
+    width: 200px;
+    height: 400px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    padding: 6px;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        0 0 0 1px rgba(0,0,0,0.3),
+        0 20px 50px rgba(0,0,0,0.45),
+        0 0 60px rgba(59,130,246,0.06);
+}
+
+.phone-screen-sm {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Glow halo behind small phones and voxel */
+.step-phone-glow {
+    position: absolute;
+    width: 240px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.step-phone-glow--blue   { background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%); }
+.step-phone-glow--cyan   { background: radial-gradient(circle, rgba(34,211,238,0.15) 0%, transparent 70%); }
+.step-phone-glow--purple { background: radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%); }
+
+/* ===================================================================
+   Step 1 — Capture Viewfinder
+   =================================================================== */
+.capture-viewfinder {
+    flex: 1;
+    margin: 0 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Corner bracket marks */
+.vf-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+}
+
+.vf-corner--tl { top: 8px; left: 8px; border-top: 2px solid var(--accent-blue); border-left: 2px solid var(--accent-blue); border-radius: 2px 0 0 0; }
+.vf-corner--tr { top: 8px; right: 8px; border-top: 2px solid var(--accent-blue); border-right: 2px solid var(--accent-blue); border-radius: 0 2px 0 0; }
+.vf-corner--bl { bottom: 8px; left: 8px; border-bottom: 2px solid var(--accent-blue); border-left: 2px solid var(--accent-blue); border-radius: 0 0 0 2px; }
+.vf-corner--br { bottom: 8px; right: 8px; border-bottom: 2px solid var(--accent-blue); border-right: 2px solid var(--accent-blue); border-radius: 0 0 2px 0; }
+
+/* Subject silhouette inside viewfinder */
+.capture-subject {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 70px;
+    height: 60px;
+    z-index: 1;
+}
+
+.capture-subject-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.cs-block {
+    border-radius: 3px;
+    background: rgba(59,130,246,0.3);
+    border: 1px solid rgba(59,130,246,0.5);
+}
+.cs-block--1 { width: 16px; height: 24px; }
+.cs-block--2 { width: 16px; height: 38px; }
+.cs-block--3 { width: 16px; height: 28px; }
+
+/* Capture counter */
+.capture-counter {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px 2px;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+}
+
+.capture-icon { font-size: 0.65rem; }
+
+.capture-label strong {
+    color: var(--accent-blue);
+}
+
+/* Angle dot track */
+.angle-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px 10px 6px;
+    justify-content: center;
+}
+
+.angle-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+
+.angle-dot.filled {
+    background: var(--accent-blue);
+    box-shadow: 0 0 4px rgba(59,130,246,0.6);
+}
+
+/* ===================================================================
+   Step 2 — Voxel Model Visual
+   =================================================================== */
+.voxel-visual {
+    background: rgba(15,17,25,0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px 16px;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.04),
+        0 20px 50px rgba(0,0,0,0.4),
+        0 0 60px rgba(34,211,238,0.05);
+}
+
+.voxel-label-top {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-cyan);
+    opacity: 0.8;
+}
+
+.voxel-label-bottom {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.voxel-label-bottom strong {
+    color: var(--accent-cyan);
+    font-weight: 700;
+}
+
+/* Scene container provides perspective */
+.voxel-scene {
+    width: 180px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 600px;
+}
+
+/* Grid of voxels — isometric-ish transform */
+.voxel-grid {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    transform: perspective(600px) rotateX(25deg) rotateY(-25deg);
+    transform-style: preserve-3d;
+    animation: voxelRotate 12s linear infinite;
+}
+
+@keyframes voxelRotate {
+    0%   { transform: perspective(600px) rotateX(25deg) rotateY(-25deg); }
+    50%  { transform: perspective(600px) rotateX(25deg) rotateY(25deg); }
+    100% { transform: perspective(600px) rotateX(25deg) rotateY(-25deg); }
+}
+
+/* Individual voxel brick */
+.voxel {
+    position: absolute;
+    width: 22px;
+    height: 12px;
+    background: var(--vc);
+    border-radius: 2px;
+    /* Isometric positioning via custom props */
+    left: calc(var(--vx) * 26px + var(--vy) * 4px);
+    top: calc(var(--vy) * 26px - var(--vz) * 16px);
+    box-shadow:
+        inset 0 -2px 0 rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        2px 4px 8px rgba(0,0,0,0.35);
+    transform: translateZ(calc(var(--vz) * 1px));
+}
+
+/* ===================================================================
+   Step 3 — Build Viewport
+   =================================================================== */
+.build-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.build-step-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-purple);
+    letter-spacing: 0.02em;
+}
+
+.build-header-actions {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+}
+
+/* Build 3D viewport area */
+.build-viewport {
+    flex: 1;
+    margin: 4px 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Scene containing placed + ghost bricks */
+.build-scene {
+    position: relative;
+    width: 100px;
+    height: 90px;
+}
+
+/* Individual build brick */
+.build-brick {
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+    left: var(--bx);
+    top: var(--by);
+    animation: buildBrickIn 0.35s ease-out both;
+    animation-delay: var(--bd);
+}
+
+.build-brick.placed {
+    background: var(--bc);
+    box-shadow:
+        inset 0 -1.5px 0 rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Ghost (next to place) bricks */
+.build-brick.ghost {
+    background: transparent;
+    border: 1.5px dashed var(--bc);
+    opacity: 0.6;
+    animation: ghostPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes buildBrickIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ghostPulse {
+    0%, 100% { opacity: 0.45; }
+    50%       { opacity: 0.85; }
+}
+
+/* Rotation hint overlay */
+.build-rotate-hint {
+    position: absolute;
+    bottom: 6px;
+    right: 7px;
+    font-size: 0.52rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0.7;
+}
+
+/* Progress slider */
+.build-slider-wrap {
+    padding: 6px 12px 4px;
+}
+
+.build-slider-track {
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    position: relative;
+    margin-bottom: 3px;
+}
+
+.build-slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 43.75%; /* 14/32 */
+    background: linear-gradient(90deg, var(--accent-purple), #a78bfa);
+    border-radius: 4px;
+}
+
+.build-slider-thumb {
+    position: absolute;
+    top: 50%;
+    left: 43.75%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(139,92,246,0.6);
+}
+
+.build-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+/* Purple variant of scan button */
+.tab-scan-btn--purple {
+    background: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+    box-shadow:
+        0 4px 20px rgba(139,92,246,0.4),
+        0 0 40px rgba(139,92,246,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* ===================================================================
    Mobile Responsive — Nav + Hero
    =================================================================== */
 @media (max-width: 768px) {
@@ -796,5 +1361,69 @@ img {
     .tab-scan-btn svg {
         width: 18px;
         height: 18px;
+    }
+
+    /* ── Demo Flow Mobile ── */
+    .demo-flow {
+        padding: 72px 0;
+    }
+
+    .demo-flow-header {
+        margin-bottom: 48px;
+    }
+
+    /* Single column — visual above text */
+    .demo-step,
+    .demo-step.demo-step-reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        direction: ltr;
+    }
+
+    /* Visual always on top */
+    .demo-step-visual {
+        order: -1;
+    }
+
+    /* Reset right-align copy for step 2 */
+    .demo-step-copy--right {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .demo-step-copy--right .demo-step-desc {
+        margin-left: 0;
+    }
+
+    .demo-step-copy--right .step-feature {
+        flex-direction: row;
+    }
+
+    /* Smaller connectors */
+    .connector-line {
+        height: 28px;
+    }
+
+    /* Center text */
+    .demo-step-copy {
+        align-items: center;
+        text-align: center;
+    }
+
+    .demo-step-desc {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .step-features {
+        align-items: center;
+    }
+
+    .step-badge {
+        align-self: center;
+    }
+
+    .demo-step-title {
+        font-size: 1.4rem;
     }
 }
