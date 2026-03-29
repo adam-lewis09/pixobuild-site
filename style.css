@@ -1907,6 +1907,155 @@ img {
 }
 
 /* ===================================================================
+   Coming Soon — Roadmap Teaser
+   =================================================================== */
+
+.coming-soon {
+    padding: 100px 0;
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle diagonal noise texture behind everything */
+.coming-soon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 60px,
+            rgba(255, 255, 255, 0.012) 60px,
+            rgba(255, 255, 255, 0.012) 61px
+        );
+    pointer-events: none;
+}
+
+/* Section header */
+.coming-soon-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.coming-soon-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* 3-column grid */
+.coming-soon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Glassmorphism card — muted, dashed border at rest */
+.coming-soon-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 32px;
+    opacity: 0.8;
+    position: relative;
+    transition:
+        opacity 250ms ease-out,
+        border-color 250ms ease-out,
+        box-shadow 250ms ease-out,
+        transform 250ms ease-out;
+    cursor: default;
+}
+
+/* Top row: icon left, badge right */
+.coming-soon-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+/* Icon container — 48px, muted accent colour */
+.coming-soon-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: color 250ms ease-out;
+}
+
+/* Pill badge */
+.coming-soon-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.03);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition:
+        color 250ms ease-out,
+        border-color 250ms ease-out,
+        background 250ms ease-out;
+}
+
+.coming-soon-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+.coming-soon-card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Hover — full opacity, solid border, subtle glow */
+.coming-soon-card:hover {
+    opacity: 1;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        0 0 40px rgba(59, 130, 246, 0.06);
+    transform: translateY(-4px);
+}
+
+.coming-soon-card:hover .coming-soon-icon {
+    color: var(--text-secondary);
+}
+
+.coming-soon-card:hover .coming-soon-badge {
+    color: rgba(155, 163, 184, 0.9);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* animate-on-scroll stagger */
+.coming-soon-card.animate-on-scroll {
+    transition-delay: calc(var(--stagger, 0) * 80ms);
+}
+
+/* ===================================================================
    Mobile Responsive — Nav + Hero
    =================================================================== */
 @media (max-width: 768px) {
@@ -2128,6 +2277,16 @@ img {
 
     .use-cases-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    /* ── Coming Soon Mobile (single column) ── */
+    .coming-soon {
+        padding: 72px 0;
+    }
+
+    .coming-soon-grid {
+        grid-template-columns: 1fr;
         gap: 16px;
     }
 }
