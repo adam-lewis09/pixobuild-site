@@ -9,11 +9,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <!-- Navigation -->
-    <nav class="nav">
+    <nav class="nav" id="nav">
         <div class="container nav-inner">
             <a href="/" class="nav-brand">
-                <img src="logo.png" alt="PixoBuild" class="nav-logo">
+                <img src="logo.png" alt="PixoBuild logo" class="nav-logo">
                 <span class="nav-title">PixoBuild</span>
             </a>
             <div class="nav-links">
@@ -24,183 +25,85 @@
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container hero-inner">
-            <div class="hero-content">
-                <h1>Turn Photos Into<br><span class="text-accent">Building Brick</span> Instructions</h1>
-                <p class="hero-subtitle">Snap a photo. Get step-by-step 3D instructions. Build it brick by brick.</p>
-                <div class="hero-actions">
-                    <a href="#download" class="btn btn-lg">Download for iOS</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-phone">
-                    <div class="phone-frame">
-                        <div class="phone-screen">
-                            <img src="logo.png" alt="PixoBuild App" class="phone-screenshot">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- =============================================
+         Hero Section
+         Task 2 content
+         ============================================= -->
+    <section id="hero" class="hero">
+        <!-- Task 2 content -->
     </section>
 
-    <!-- Features -->
+    <!-- =============================================
+         How It Works Section
+         Task 3 content
+         ============================================= -->
+    <section id="how-it-works" class="demo-flow">
+        <!-- Task 3 content -->
+    </section>
+
+    <!-- =============================================
+         Features Section
+         Task 4 content
+         ============================================= -->
     <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title">Everything You Need to Build</h2>
-            <p class="section-subtitle">From photo to finished creation in minutes</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                            <circle cx="12" cy="13" r="4"/>
-                        </svg>
-                    </div>
-                    <h3>Scan & Capture</h3>
-                    <p>Use your iPhone's camera to capture any object. Our 3D scanning technology creates a detailed digital model automatically.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3>Smart Voxelization</h3>
-                    <p>Our engine converts your 3D model into an optimized brick layout with accurate colors, plate support, and consolidated pieces.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                            <path d="M8 21h8"/>
-                            <path d="M12 17v4"/>
-                            <path d="M7 8l3 3-3 3"/>
-                            <line x1="13" y1="14" x2="17" y2="14"/>
-                        </svg>
-                    </div>
-                    <h3>3D Instructions</h3>
-                    <p>Follow interactive step-by-step 3D instructions right in the app. Rotate, zoom, and navigate at your own pace.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
-                            <line x1="4" y1="22" x2="4" y2="15"/>
-                        </svg>
-                    </div>
-                    <h3>Parts List</h3>
-                    <p>Get a complete bill of materials with exact brick counts, colors, and sizes so you know exactly what you need before you start.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
-                        </svg>
-                    </div>
-                    <h3>Build Progress</h3>
-                    <p>Track where you left off and pick up right where you stopped. Your build progress is saved automatically.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5"/>
-                            <path d="M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3>Complexity Levels</h3>
-                    <p>Choose Junior, Standard, or Master difficulty. Adjust the detail level to match your skill and brick collection.</p>
-                </div>
-            </div>
-        </div>
+        <!-- Task 4 content -->
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="how-it-works">
-        <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <p class="section-subtitle">Three simple steps from real world to brick world</p>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Capture</h3>
-                    <p>Take photos of any object using your iPhone camera. Our guided capture mode helps you get the best results.</p>
-                </div>
-                <div class="step-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                        <polyline points="12 5 19 12 12 19"/>
-                    </svg>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Process</h3>
-                    <p>PixoBuild converts your scan into an optimized brick model with the right colors, sizes, and build order.</p>
-                </div>
-                <div class="step-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                        <polyline points="12 5 19 12 12 19"/>
-                    </svg>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Build</h3>
-                    <p>Follow the interactive 3D instructions step by step. Rotate the view, check the parts list, and bring your creation to life.</p>
-                </div>
-            </div>
-        </div>
+    <!-- =============================================
+         Difficulty / Complexity Levels Section
+         Task 5 content
+         ============================================= -->
+    <section id="difficulty" class="difficulty">
+        <!-- Task 5 content -->
     </section>
 
-    <!-- Download CTA -->
+    <!-- =============================================
+         Use Cases Section
+         Task 6 content
+         ============================================= -->
+    <section id="use-cases" class="use-cases">
+        <!-- Task 6 content -->
+    </section>
+
+    <!-- =============================================
+         Coming Soon Section
+         Task 7 content
+         ============================================= -->
+    <section id="coming-soon" class="coming-soon">
+        <!-- Task 7 content -->
+    </section>
+
+    <!-- =============================================
+         Download / CTA Section
+         Task 8 content
+         ============================================= -->
     <section id="download" class="download">
-        <div class="container download-inner">
-            <h2>Ready to Start Building?</h2>
-            <p>Download PixoBuild and turn the world around you into building brick creations.</p>
-            <div class="download-actions">
-                <!-- Replace # with your App Store link when available -->
-                <a href="#" class="app-store-badge" aria-label="Download on the App Store">
-                    <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="120" height="40" rx="6" fill="#000"/>
-                        <text x="60" y="15" text-anchor="middle" fill="#fff" font-size="7" font-family="system-ui, -apple-system, sans-serif">Download on the</text>
-                        <text x="60" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" font-family="system-ui, -apple-system, sans-serif">App Store</text>
-                    </svg>
-                </a>
-                <p class="download-note">Coming soon to the App Store</p>
-            </div>
-        </div>
+        <!-- Task 8 content -->
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="logo.png" alt="PixoBuild" class="footer-logo">
-                <p class="footer-tagline">Turn photos into building brick instructions.</p>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="privacy.html">Privacy Policy</a>
-                    <a href="terms.html">Terms of Use</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <a href="mailto:support@pixobuild.com">support@pixobuild.com</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Adam Lewis. All rights reserved.</p>
-                <p class="footer-disclaimer">LEGO&reg; is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this app. This application is not affiliated with, authorized by, sponsored by, or endorsed by The LEGO Group.</p>
-                <p class="footer-attribution">Uses the <a href="https://www.ldraw.org" target="_blank" rel="noopener">LDraw Parts Library</a>.</p>
-            </div>
-        </div>
+        <!-- Task 9 content -->
     </footer>
+
+    <script>
+        // Nav scroll state
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+        }, { passive: true });
+
+        // Scroll animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+
 </body>
 </html>
