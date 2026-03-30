@@ -156,11 +156,43 @@ img {
 }
 
 /* ===================================================================
+   Announcement Banner
+   =================================================================== */
+.announcement-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    padding: 10px 0;
+    text-align: center;
+}
+
+.announcement-bar p {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+}
+
+.announcement-bar a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.announcement-bar a:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===================================================================
    Navigation
    =================================================================== */
 .nav {
     position: fixed;
-    top: 0;
+    top: 38px;
     left: 0;
     right: 0;
     z-index: 1000;
@@ -415,7 +447,7 @@ img {
    Hero Section
    =================================================================== */
 .hero {
-    padding: 140px 0 80px;
+    padding: 180px 0 80px;
     position: relative;
     overflow: hidden;
 }
