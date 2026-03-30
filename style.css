@@ -102,6 +102,20 @@ img {
     margin-right: auto;
 }
 
+.section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 100px;
+    padding: 5px 16px;
+    margin-bottom: 12px;
+}
+
 /* ===== Scroll Animation ===== */
 .animate-on-scroll {
     opacity: 0;
@@ -2139,6 +2153,11 @@ img {
     border-radius: 10px;
     margin-bottom: 12px;
     display: block;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
 }
 
 .footer-tagline {
